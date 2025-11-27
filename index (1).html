@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Protected Access</title>
+
+<style>
+  body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#0f172a;
+    font-family: Arial, sans-serif;
+    color:white;
+  }
+
+  .box{
+    background:#1e293b;
+    padding:22px;
+    border-radius:12px;
+    width:300px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,255,255,0.1);
+    transition:0.3s;
+  }
+
+  .box input{
+    width:85%;
+    padding:10px;
+    border:none;
+    outline:none;
+    border-radius:6px;
+    margin-top:10px;
+    font-size:16px;
+  }
+
+  button{
+    width:90%;
+    padding:10px;
+    margin-top:12px;
+    background:#4f8cff;
+    border:none;
+    border-radius:6px;
+    font-size:18px;
+    color:white;
+    cursor:pointer;
+    transition:0.2s;
+  }
+
+  button:hover{
+    transform:scale(1.05);
+  }
+
+  .shake{
+    animation: shake 0.3s;
+  }
+
+  @keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    50%{transform:translateX(5px);}
+    75%{transform:translateX(-5px);}
+    100%{transform:translateX(0);}
+  }
+
+  .success{
+    color:#22c55e;
+    margin-top:10px;
+    font-size:15px;
+    display:none;
+  }
+
+  .eye{
+    position:relative;
+    right:-110px;
+    top:-33px;
+    cursor:pointer;
+    font-size:14px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="box" id="loginBox">
+  <h2>🔐 Access Required</h2>
+
+  <input type="password" id="pass" placeholder="Password লিখুন...">
+  <span class="eye" onclick="toggleEye()">👁️</span>
+
+  <button onclick="check()">Enter</button>
+
+  <p id="msg" style="color:#ff7171; height:20px;"></p>
+  <p class="success" id="successMsg">✔ Access Granted... Redirecting 🚀</p>
+</div>
+
+<script>
+const correctPassword = "anik1"; // password here
+const input = document.getElementById("pass");
+const box = document.getElementById("loginBox");
+const msg = document.getElementById("msg");
+const successMsg = document.getElementById("successMsg");
+let show = false;
+
+// Check Password
+function check(){
+  if(input.value === correctPassword){
+    msg.textContent = "";
+    successMsg.style.display = "block";
+    input.disabled = true;
+
+    // -------- Redirect after password match --------
+    setTimeout(()=>{
+      // তোমার project এর link এখানে দাও👇
+      window.location.href = "https://anikparui372-svg.github.io/Dalia/"; 
+    },1500);
+
+  } else {
+    msg.textContent = "❌ ভুল Password!";
+    box.classList.add("shake");
+    setTimeout(()=> box.classList.remove("shake"),300);
+  }
+}
+
+// Show/Hide Password
+function toggleEye(){
+  show = !show;
+  input.type = show ? "text" : "password";
+}
+</script>
+
+</body>
+</html>
